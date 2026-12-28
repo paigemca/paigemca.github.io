@@ -210,6 +210,86 @@ section { margin-bottom: 3rem; }
 }
 
 
+/* ── CHLADNI ── */
+/* same two colors as in the iframe's address */
+.chladni-card {
+    --plate: #e8f2e9;
+    --sand: #8f4a8e;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--plate);
+    color: var(--sand);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.chladni-plate {
+    flex: none;
+    width: 50%;
+    aspect-ratio: 1;
+    border: none;
+    pointer-events: none;
+}
+
+.chladni-link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* makes the whole card clickable */
+.chladni-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+.chladni-link:focus-visible { outline: none; }
+.chladni-link:focus-visible::after { outline: 2px solid var(--sand); outline-offset: -4px; }
+
+.chladni-title {
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.chladni-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--sand) 50%, var(--plate));
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: background 0.16s, color 0.16s;
+}
+
+.chladni-card:hover .chladni-arrow {
+    background: var(--sand);
+    color: var(--plate);
+}
+
+@media (max-width: 600px) {
+    .chladni-card { flex-direction: column; }
+    .chladni-plate { width: 100%; }
+    .chladni-link {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+    }
+    .chladni-title { font-size: 1.3rem; }
+}
+
 /* ── ARCADE ── */
 .fullscreen-link {
     display: inline-block;
